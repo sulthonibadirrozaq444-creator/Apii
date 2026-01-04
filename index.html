@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Daftar Mobil Sport</title>
+
+    <style>
+        .car img {
+            width: 250px;
+            height: auto;
+            border-radius: 10px;
+        }
+
+        .car {
+            padding: 15px;
+            border: 1px solid #ddd;
+            margin-bottom: 20px;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="cars">
+        <h1>Daftar Mobil Sport</h1>
+        <button onclick="getCars()">Lihat Daftar</button>
+        <div class="car-list"></div>
+    </div>
+
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <script>
+        function getCars() {
+            const settings = {
+                async: true,
+                crossDomain: true,
+                url: "https://myfakeapi.com/api/cars/",
+                method: "GET"
+            };
+
+            $.ajax(settings).done(function (response) {
+                let html = "";
+                let cars = response.cars.slice(0, 10); // ambil 10 mobil
+
+                for (let i = 0; i < cars.length; i++) {
+                    html += `
+                        <div class="car">
+                            <img src="https://source.unsplash.com/400x250/?sports-car,${cars[i].car}" alt="${cars[i].car}">
+                            <h2>${cars[i].car}</h2>
+                            <p>Tahun: ${cars[i].car_model_year}</p>
+                            <p>Harga: ${cars[i].price}</p>
+                            <p>Warna: ${cars[i].car_color}</p>
+                        </div>
+                    `;
+                }
+
+                $(".car-list").html(html);
+            });
+        }
+    </script>
+
+</body>
+</html>
